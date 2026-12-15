@@ -1,0 +1,118 @@
+:root{
+  --green:#0B5D3B; --green-d:#08452c; --bg:#f2f5f3; --card:#ffffff;
+  --danger:#b3261e; --muted:#6b7770; --border:#d7ded9; --gold:#c9a227;
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;font-family:"Segoe UI","Noto Naskh Arabic",Tahoma,sans-serif;background:var(--bg);color:#1c211e}
+.hidden{display:none !important}
+.screen{min-height:100vh}
+.muted{color:var(--muted);font-size:.85rem}
+.muted-w{color:#cfe0d6;font-size:.8rem;font-weight:normal}
+.error{color:var(--danger);font-size:.85rem;min-height:1.2em}
+.badge{background:#fde68a;color:#7a5b00;border-radius:6px;padding:2px 8px;font-size:.75rem;margin-inline-start:8px}
+.alert{background:#fdecea;color:var(--danger);padding:10px;border-radius:8px;margin-bottom:10px;font-size:.9rem}
+h3{margin:4px 0 8px}
+
+/* ===== بطاقات وشاشات ===== */
+.center-card{max-width:420px;margin:6vh auto;padding:24px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px;margin:12px}
+.login-logo{width:84px;height:84px;border-radius:18px;display:block;margin:0 auto 8px}
+h1{font-size:1.3rem;text-align:center;margin:8px 0 4px}
+label{display:block;font-size:.85rem;color:#3c453f;margin:10px 0 4px}
+input,select{width:100%;padding:11px;border:1px solid var(--border);border-radius:10px;font-size:1rem;background:#fbfdfc;font-family:inherit}
+input:focus,select:focus{outline:2px solid var(--green);border-color:var(--green)}
+.chk{display:flex;align-items:center;gap:8px}
+.chk input{width:auto}
+.btn{width:100%;padding:12px;margin-top:12px;border:none;border-radius:10px;font-size:1rem;cursor:pointer;font-family:inherit}
+.btn.primary{background:var(--green);color:#fff}
+.btn.ghost{background:#eef3f0;color:var(--green)}
+.btn.danger{background:var(--danger);color:#fff}
+.info-box{background:#eef3f0;border-radius:10px;padding:12px;margin:10px 0}
+.device-code{font-size:1.4rem;letter-spacing:2px;font-weight:bold;color:var(--green);text-align:center;margin-top:6px}
+.logo-preview{min-height:60px;display:flex;align-items:center;justify-content:center;margin-top:8px}
+.logo-preview img{max-width:180px;max-height:90px;border-radius:8px;border:1px solid var(--border)}
+
+/* ===== الشريط والقائمة ===== */
+.topbar{position:sticky;top:0;background:var(--green);color:#fff;padding:13px 14px;display:flex;align-items:center;gap:10px;font-weight:bold;z-index:20}
+.iconbtn{background:none;border:none;color:#fff;font-size:1.3rem;cursor:pointer;padding:0 4px}
+.sidenav-bg{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:25}
+.sidenav{position:fixed;top:0;right:-300px;width:290px;max-width:85vw;height:100vh;background:#fff;z-index:30;transition:right .25s;overflow-y:auto;padding-bottom:30px}
+.sidenav.open{right:0}
+.side-head{background:var(--green);color:#fff;padding:18px 16px;font-weight:bold;font-size:1.1rem}
+.side-sec{padding:14px 16px 4px;color:var(--muted);font-size:.78rem;font-weight:bold}
+.sidenav a{display:block;padding:11px 16px;color:#1c211e;text-decoration:none;border-bottom:1px solid #f0f3f1;cursor:pointer;font-size:.95rem}
+.sidenav a:active{background:#eef3f0}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:14px}
+.tile{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 6px;font-size:1.5rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:8px;font-family:inherit}
+.tile span{font-size:.8rem;color:#2c352f}
+.tile:active{background:#e6efe9}
+
+/* ===== الجسم والجداول ===== */
+.body{padding:12px 0 100px}
+.row{display:flex;gap:10px}
+.row>div{flex:1;min-width:0}
+.total-row{font-size:1.1rem;text-align:left}
+.toolbar{display:flex;gap:6px;padding:8px 12px;flex-wrap:wrap}
+.toolbar button{flex:1;min-width:60px;padding:10px 4px;border:1px solid var(--border);border-radius:10px;background:var(--card);font-family:inherit;cursor:pointer;font-size:.85rem}
+.toolbar .big{background:var(--green);color:#fff;border-color:var(--green)}
+.line-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px;margin:8px 12px}
+.line-head{display:flex;justify-content:space-between;align-items:center;font-weight:bold;margin-bottom:4px}
+.del{background:none;border:none;color:var(--danger);font-size:1.2rem;cursor:pointer}
+.list-item{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:10px 14px;margin:8px 12px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+table{width:calc(100% - 24px);margin:8px 12px;border-collapse:collapse;background:var(--card);overflow:hidden;border:1px solid #444}
+th,td{border:1px solid #666;padding:6px 8px;font-size:.85rem;text-align:right}
+th{background:#e8f0eb}
+.num{font-weight:bold}
+.tot-ok{background:#e7f5ec;color:var(--green)}
+.tot-bad{background:#fdecea;color:var(--danger)}
+.tabs{display:flex;gap:6px;padding:0 12px}
+.tabs button{flex:1;padding:10px 4px;border:1px solid var(--border);border-radius:10px;background:var(--card);font-family:inherit;cursor:pointer;font-size:.9rem}
+.tabs button.on{background:var(--green);color:#fff;border-color:var(--green)}
+.tree-node{margin:3px 12px}
+.tree-label{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 12px;margin:3px 0;cursor:pointer;display:flex;justify-content:space-between;gap:8px;font-size:.92rem}
+.tree-children{margin-inline-start:20px}
+.acc-actions{display:flex;gap:6px}
+.acc-actions button{border:1px solid var(--border);border-radius:8px;background:#fff;cursor:pointer;padding:2px 8px;font-size:.8rem}
+
+/* ================= أنماط الطباعة (مطابقة لصور السندات) ================= */
+#print-area{display:none}
+@media print{
+  body *{visibility:hidden}
+  #print-area,#print-area *{visibility:visible}
+  #print-area{display:block !important;position:absolute;inset:0;background:#fff;padding:10mm}
+  .p-doc{direction:rtl;font-family:"Segoe UI",Tahoma;width:100%;font-size:12px;color:#000}
+  /* الترويسة: يمين عربي أحمر، وسط شعار، يسار إنجليزي */
+  .p-head{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+  .p-head .ar{text-align:right;color:#c00000;font-weight:bold}
+  .p-head .ar .addr{color:#000;font-weight:normal;font-size:10px}
+  .p-head .en{text-align:left;color:#000;font-weight:bold;font-size:11px}
+  .p-head .en .phones{font-weight:normal;font-size:10px}
+  .p-logo{width:80px;height:56px;object-fit:contain}
+  .p-logo-txt{width:80px;height:56px;border:1px solid #000;border-radius:50%/40%;display:flex;align-items:center;justify-content:center;font-size:9px;text-align:center;padding:4px}
+  /* العنوان في مربع */
+  .p-title{border:1.5px solid #000;padding:5px 20px;font-weight:bold;font-size:15px;width:max-content;margin:10px auto}
+  /* شريط البيانات: رقم السند / الصندوق / التاريخ */
+  .p-meta{display:flex;border:1.5px solid #000;margin:6px 0}
+  .p-meta div{flex:1;padding:5px 8px;border-inline-start:1.5px solid #000;font-size:11px}
+  .p-meta div:first-child{border-inline-start:none}
+  .p-meta b{font-weight:bold}
+  .p-yeqeed{font-size:12px;margin:6px 0 2px}
+  /* جدول السند */
+  .p-table{width:100%;border-collapse:collapse}
+  .p-table th,.p-table td{border:1.5px solid #000;padding:4px 6px;font-size:11px;text-align:right}
+  .p-table th{font-weight:bold}
+  .p-total td{color:#0033cc;font-weight:bold;font-size:12px}
+  .p-userrow td{font-size:11px}
+  /* التواقيع الثلاثة */
+  .p-sign{display:flex;justify-content:space-around;margin-top:38px;text-align:center;font-size:11px}
+  .p-sign div{width:30%;border-top:1px solid #000;padding-top:3px}
+  /* كشف الحساب: ترويسات مركبة */
+  .p-stmt{width:100%;border-collapse:collapse}
+  .p-stmt th,.p-stmt td{border:1px solid #000;padding:3px 5px;font-size:10px;text-align:right}
+  .p-stmt .grp{background:#eee;font-weight:bold;text-align:center}
+  .p-red{color:#c00000;font-weight:bold}
+  .p-blue{color:#0033cc;font-weight:bold}
+  .p-foot{display:flex;justify-content:space-between;font-size:9px;margin-top:10px;color:#333}
+  .p-stamprow{display:flex;justify-content:space-between;margin-top:4px;font-size:10px}
+  .p-copy{border:1.5px solid #000;padding:3px 12px;font-weight:bold}
+}

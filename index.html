@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B5D3B">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<title>رانو المتكامل</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ===== شاشة الدخول ===== -->
+<div id="screen-login" class="screen">
+  <div class="card center-card">
+    <img src="icons/icon-192.png" class="login-logo" alt="">
+    <h1>رانو المتكامل</h1>
+    <p class="muted">نظام محاسبي متكامل — يعمل بدون إنترنت وبياناتك محفوظة داخل الجوال</p>
+    <label>اسم المستخدم</label>
+    <input id="login-user" value="admin" autocomplete="username">
+    <label>كلمة المرور</label>
+    <input id="login-pass" type="password" autocomplete="current-password">
+    <label>السنة المالية</label>
+    <select id="login-year"></select>
+    <div id="login-error" class="error"></div>
+    <button class="btn primary" onclick="doLogin()">دخول</button>
+    <button class="btn ghost" onclick="changePass()">تغيير كلمة المرور للمستخدم أعلاه</button>
+  </div>
+</div>
+
+<!-- ===== شاشة التفعيل ===== -->
+<div id="screen-activation" class="screen hidden">
+  <div class="card center-card">
+    <h1 id="act-title">تفعيل الترخيص</h1>
+    <div id="act-blocked" class="alert hidden">انتهت النسخة التجريبية — أدخل كود التفعيل للمتابعة</div>
+    <div class="info-box">
+      <b>كود الجهاز (أرسله للبائع):</b>
+      <div id="device-code" class="device-code">—</div>
+    </div>
+    <div id="act-state" class="muted"></div>
+    <label>كود التفعيل</label>
+    <input id="act-key" placeholder="ERP-XXXX-XXXX-AN أو -LT">
+    <div id="act-error" class="error"></div>
+    <button class="btn primary" onclick="activate()">تفعيل</button>
+    <button class="btn ghost" onclick="location.reload()">رجوع</button>
+  </div>
+</div>
+
+<!-- ===== الرئيسية ===== -->
+<div id="screen-home" class="screen hidden">
+  <header class="topbar">
+    <button class="iconbtn" onclick="toggleNav()">☰</button>
+    <span id="hdr-title">رانو المتكامل</span>
+    <span id="hdr-user" class="muted-w"></span>
+  </header>
+
+  <!-- القائمة الجانبية -->
+  <div id="sidenav-bg" class="sidenav-bg hidden" onclick="toggleNav()"></div>
+  <nav id="sidenav" class="sidenav">
+    <div class="side-head">رانو المتكامل</div>
+    <div class="side-sec">الدورة المحاسبية</div>
+    <a onclick="openDoc('sale')">🧾 فاتورة مبيعات</a>
+    <a onclick="openDoc('purchase')">🛒 فاتورة مشتريات</a>
+    <a onclick="openDoc('receipt')">⬇️ سند قبض</a>
+    <a onclick="openDoc('payment')">⬆️ سند صرف</a>
+    <a onclick="openDoc('stockIn')">📥 توريد مخزني</a>
+    <a onclick="openDoc('stockOut')">📤 صرف مخزني</a>
+    <a onclick="openScreen('journal')">📓 القيود اليومية</a>
+    <a onclick="openScreen('tree')">🌳 دليل الحسابات (الشجرة)</a>
+    <a onclick="openScreen('reports')">📈 الكشوفات والتقارير</a>
+    <div class="side-sec">الإضافات</div>
+    <a onclick="openScreen('parties')">👥 العملاء والموردون والموظفون والصناديق</a>
+    <a onclick="openScreen('accounts')">🗂️ إضافة حسابات (أصول، مصروفات…)</a>
+    <a onclick="openScreen('company')">🏢 بيانات المنشأة والشعار</a>
+    <div class="side-sec">النظام</div>
+    <a onclick="openScreen('closings')">🔒 الأقفال الشهرية والإقفال السنوي</a>
+    <a onclick="openScreen('backup')">💾 النسخ الاحتياطي والاستعادة</a>
+    <a onclick="openScreen('activation')">🔑 الترخيص والتفعيل</a>
+    <a onclick="logout()">🚪 تسجيل الخروج</a>
+  </nav>
+
+  <nav class="grid" id="home-grid">
+    <button class="tile" onclick="openDoc('sale')">🧾<span>مبيعات</span></button>
+    <button class="tile" onclick="openDoc('purchase')">🛒<span>مشتريات</span></button>
+    <button class="tile" onclick="openDoc('receipt')">⬇️<span>سند قبض</span></button>
+    <button class="tile" onclick="openDoc('payment')">⬆️<span>سند صرف</span></button>
+    <button class="tile" onclick="openDoc('stockIn')">📥<span>توريد مخزني</span></button>
+    <button class="tile" onclick="openDoc('stockOut')">📤<span>صرف مخزني</span></button>
+    <button class="tile" onclick="openScreen('journal')">📓<span>قيود يومية</span></button>
+    <button class="tile" onclick="openScreen('tree')">🌳<span>دليل الحسابات</span></button>
+    <button class="tile" onclick="openScreen('reports')">📈<span>الكشوفات والتقارير</span></button>
+    <button class="tile" onclick="openScreen('parties')">👥<span>عملاء/موردون/موظفون</span></button>
+    <button class="tile" onclick="openScreen('accounts')">🗂️<span>إضافة حسابات</span></button>
+    <button class="tile" onclick="openScreen('closings')">🔒<span>الأقفال</span></button>
+    <button class="tile" onclick="openScreen('company')">🏢<span>بيانات المنشأة</span></button>
+    <button class="tile" onclick="openScreen('backup')">💾<span>نسخ احتياطي</span></button>
+    <button class="tile" onclick="openScreen('items')">📦<span>الأصناف والمخازن</span></button>
+    <button class="tile" onclick="logout()">🚪<span>خروج</span></button>
+  </nav>
+</div>
+
+<!-- ===== المستند الموحد ===== -->
+<div id="screen-doc" class="screen hidden">
+  <header class="topbar">
+    <button class="iconbtn" onclick="goHome()">←</button>
+    <span id="doc-title">مستند</span>
+    <span id="doc-posted" class="badge hidden">مرحّل</span>
+  </header>
+  <div class="body">
+    <div class="card">
+      <div class="row">
+        <div><label>رقم المرجع (دفتري)</label><input id="d-ref"></div>
+        <div><label>التاريخ</label><input id="d-date" type="date"></div>
+      </div>
+      <div class="row">
+        <div><label>العملة</label><select id="d-currency" onchange="onCurrencyChange()"></select></div>
+        <div><label>سعر الصرف</label><input id="d-rate" type="number" step="0.0001" value="1"></div>
+      </div>
+      <div class="row">
+        <div><label>الصندوق / البنك</label><select id="d-cashbox"></select></div>
+        <div><label>الدفع</label><select id="d-pay"><option value="cash">نقد</option><option value="credit">آجل</option></select></div>
+      </div>
+      <div id="d-party-wrap">
+        <label id="d-party-label">الطرف</label>
+        <select id="d-party" onchange="onPartyChange()"></select>
+      </div>
+    </div>
+
+    <div id="lines-wrap"></div>
+    <button class="btn ghost wide" id="btn-add-line" onclick="addLine()">＋ إضافة بند / حساب</button>
+
+    <div class="card total-row">الإجمالي: <b id="doc-total">0.00</b> <span id="doc-currency-sym"></span></div>
+
+    <div class="toolbar">
+      <button onclick="docSave()">💾 حفظ</button>
+      <button onclick="docPost()">✅ ترحيل</button>
+      <button onclick="docUnpost()">↩️ إلغاء الترحيل</button>
+      <button onclick="docEdit()">✏️ تعديل</button>
+      <button onclick="docDelete()">🗑️ حذف</button>
+      <button onclick="docPrint()">🖨️ طباعة PDF</button>
+    </div>
+    <div class="toolbar">
+      <button onclick="docNav('first')">⏮ الأول</button>
+      <button onclick="docNav('prev')">◀ السابق</button>
+      <button onclick="docNav('next')">التالي ▶</button>
+      <button onclick="docNav('last')">الأخير ⏭</button>
+      <button onclick="docNew()">📄 جديد</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== القيود اليومية ===== -->
+<div id="screen-journal" class="screen hidden">
+  <header class="topbar"><button class="iconbtn" onclick="goHome()">←</button><span>القيود اليومية</span></header>
+  <div class="body">
+    <div class="card">
+      <div class="row">
+        <div><label>التاريخ</label><input id="j-date" type="date"></div>
+        <div><label>البيان العام</label><input id="j-desc" placeholder="مثال: ثبت رواتب شهر …"></div>
+      </div>
+    </div>
+    <div id="j-rows"></div>
+    <div class="toolbar">
+      <button onclick="addJRow()">＋ سطر (من حساب → إلى حساب)</button>
+      <button onclick="payrollBatch()">👔 قيد رواتب الموظفين (دفعة واحدة)</button>
+    </div>
+    <div class="card total-row" id="j-balance">مدين: 0 | دائن: 0</div>
+    <div class="toolbar"><button class="big" onclick="journalSave()">💾 حفظ وترحيل القيد</button></div>
+    <div id="j-list"></div>
+  </div>
+</div>
+
+<!-- ===== الأطراف (عملاء/موردون/موظفون/صناديق) ===== -->
+<div id="screen-parties" class="screen hidden">
+  <header class="topbar"><button class="iconbtn" onclick="goHome()">←</button><span id="pt-title">الأطراف</span></header>
+  <div class="body">
+    <div class="tabs">
+      <button onclick="ptTab('customer')" id="tab-customer">عملاء</button>
+      <button onclick="ptTab('supplier')" id="tab-supplier">موردون</button>
+      <button onclick="ptTab('employee')" id="tab-employee">موظفون</button>
+      <button onclick="ptTab('cashbox')" id="tab-cashbox">صناديق</button>
+    </div>
+    <div class="card">
+      <input id="p-search" placeholder="🔍 بحث عن اسم…" oninput="renderParties()">
+      <div class="row">
+        <div><label>الاسم</label><input id="p-name"></div>
+        <div><label>الهاتف</label><input id="p-phone" inputmode="tel"></div>
+      </div>
+      <label>العنوان</label><input id="p-addr">
+      <p class="muted" id="p-account-hint"></p>
+      <div class="toolbar">
+        <button class="big" id="p-save-btn" onclick="saveParty()">💾 حفظ</button>
+        <button onclick="ptResetForm()">🆕 جديد</button>
+      </div>
+    </div>
+    <div id="p-list"></div>
+  </div>
+</div>
+
+<!-- ===== دليل الحسابات (إضافة/تعديل/حذف) ===== -->
+<div id="screen-accounts" class="screen hidden">
+  <header class="topbar"><button class="iconbtn" onclick="goHome()">←</button><span>دليل الحسابات — إضافة وتعديل وحذف</span></header>
+  <div class="body">
+    <div class="card">
+      <div class="row">
+        <div><label>الحساب الأب</label><select id="a-parent"></select></div>
+        <div><label>اسم الحساب الجديد</label><input id="a-name"></div>
+      </div>
+      <p class="muted" id="a-code-hint"></p>
+      <div class="toolbar">
+        <button class="big" onclick="addAccount()">💾 إضافة الحساب (الرقم تلقائي)</button>
+      </div>
+    </div>
+    <div id="acc-tree"></div>
+  </div>
+</div>
+
+<!-- ===== بيانات المنشأة ===== -->
+<div id="screen-company" class="screen hidden">
+  <header class="topbar"><button class="iconbtn" onclick="goHome()">←</button><span>بيانات المنشأة والشعار</span></header>
+  <div class="body">
+    <div class="card">
+      <label>اسم المنشأة (عربي)</label><input id="co-name">
+      <label>الاسم بالإنجليزية</label><input id="co-name-en">
+      <label>العنوان</label><input id="co-addr">
+      <div class="row">
+        <div><label>الهاتف 1</label><input id="co-phone" inputmode="tel"></div>
+        <div><label>الهاتف 2</label><input id="co-phone2" inputmode="tel"></div>
+      </div>
+      <label>الرقم الضريبي</label><input id="co-tax">
+      <label>شعار المنشأة (صورة)</label>
+      <input type="file" id="co-logo-file" accept="image/*" onchange="pickLogo(event)">
+      <div id="co-logo-preview" class="logo-preview"></div>
+      <button class="btn primary" onclick="saveCompany()">💾 حفظ بيانات المنشأة</button>
+    </div>
+  </div>
+</div>
+
+<!-- ===== الأصناف والمخازن ===== -->
+<div id="screen-items" class="screen hidden">
+  <header class="topbar"><button class="iconbtn" onclick="goHome()">←</button><span>الأصناف والمخازن</span></header>
+  <div class="body">
+    <div class="card">
+      <label>اسم الصنف</label><input id="i-name">
+      <div class="row">
+        <div><label>سعر التكلفة</label><input id="i-cost" type="number" step="0.01"></div>
+        <div><label>سعر البيع</label><input id="i-price" type="number" step="0.01"></div>
+      </div>
+      <label class="chk"><input type="checkbox" id="i-meter" onchange="onMeterToggle()"> صنف عدادات استهلاكية</label>
+      <div id="i-meter-wrap" class="hidden">
+        <label>نوع العداد</label>
+        <select id="i-mult"><option value="10">عداد 7 أرقام (المعامل ×10)</option><option value="1">عداد 8 أرقام (المعامل ×1)</option></select>
+        <label>القراءة السابقة (اتركه فارغاً لأول مرة)</label><input id="i-lastread" type="number">
+      </div>
+      <button class="btn primary" onclick="addItem()">حفظ الصنف</button>
+    </div>
+    <div class="card">
+      <label>إضافة مخزن</label><input id="w-name">
+      <button class="btn primary" onclick="addWarehouse()">حفظ المخزن</button>
+    </div>
+    <div id="i-list"></div>
+  </div>
+</div>
+
+<!-- ===== الأقفال الشهرية والإقفال السنوي ===== -->
+<div id="screen-closings" class="screen hidden">
+  <header class="topbar"><button class="iconbtn" onclick="goHome()">←</button><span>الأقفال الشهرية والإقفال السنوي</span></header>
+  <div class="body">
+    <div class="card">
+      <h3>🔒 الإقفال الشهري</h3>
+      <div class="row">
+        <div><label>رقم الشهر (1-12)</label><input id="c-month" type="number" min="1" max="12"></div>
+        <div><label>الحساب (فارغ = إقفال عام)</label><select id="c-account"><option value="">كل الحسابات</option></select></div>
+      </div>
+      <button class="btn primary" onclick="lockMonth()">🔒 إقفال الشهر</button>
+      <p class="muted">فك الإقفال للمدير فقط وكل محاولة تُسجَّل في سجل الرقابة.</p>
+    </div>
+    <div class="card">
+      <h3>📅 الإقفال السنوي وترحيل الأرصدة الافتتاحية</h3>
+      <p class="muted">بضغط الزر: تُحتسب أرصدة جميع الحسابات للسنة الحالية تلقائياً، وتُرحَّل كأرصدة افتتاحية لسنة جديدة، وتُقفل السنة القديمة نهائياً.</p>
+      <button class="btn danger" onclick="yearEndClose()">📅 إقفال السنة وترحيل الافتتاحية للسنة الجديدة</button>
+    </div>
+    <div id="c-list"></div>
+  </div>
+</div>
+
+<!-- ===== التقارير ===== -->
+<div id="screen-reports" class="screen hidden">
+  <header class="topbar"><button class="iconbtn" onclick="goHome()">←</button><span>الكشوفات والتقارير</span></header>
+  <div class="body">
+    <div class="card">
+      <label>نوع التقرير</label>
+      <select id="r-type" onchange="renderReportOptions()">
+        <option value="statement">كشف حساب (تفصيلي / إجمالي)</option>
+        <option value="cash">كشف حركة الصندوق</option>
+        <option value="trial">ميزان المراجعة</option>
+        <option value="income">قائمة الدخل والأرباح والخسائر</option>
+        <option value="balance">الميزانية العمومية</option>
+        <option value="stock">أرصدة المخزون</option>
+      </select>
+      <div id="r-account-wrap">
+        <label>الحساب</label><select id="r-account"></select>
+        <label class="chk"><input type="checkbox" id="r-detailed" checked> تفصيلي (بدلاً من الإجمالي)</label>
+      </div>
+      <div class="row">
+        <div><label>من</label><input id="r-from" type="date"></div>
+        <div><label>إلى</label><input id="r-to" type="date"></div>
+      </div>
+      <div class="toolbar">
+        <button class="big" onclick="runReport()">تنفيذ</button>
+        <button onclick="printReport()">🖨️ طباعة / PDF</button>
+        <button onclick="exportExcel()">📊 تصدير ملف جداول</button>
+      </div>
+    </div>
+    <div id="r-output"></div>
+  </div>
+</div>
+
+<!-- ===== النسخ الاحتياطي ===== -->
+<div id="screen-backup" class="screen hidden">
+  <header class="topbar"><button class="iconbtn" onclick="goHome()">←</button><span>النسخ الاحتياطي والاستعادة</span></header>
+  <div class="body">
+    <div class="card">
+      <button class="btn primary" onclick="backupNow()">💾 نسخة احتياطية الآن (ملف يُحفظ في الجوال ويرسل واتساب)</button>
+      <p class="muted">يُنشأ تلقائياً نسخ يومي عند أول فتح في اليوم.</p>
+      <label class="chk">استعادة من ملف نسخة احتياطية:</label>
+      <input type="file" id="restore-file" accept=".json">
+      <button class="btn danger" onclick="restoreBackup()">♻️ استعادة (تستبدل البيانات الحالية)</button>
+      <div id="backup-msg"></div>
+    </div>
+    <div id="b-list"></div>
+  </div>
+</div>
+
+<!-- ===== معاينة الطباعة (يُخفى في الشاشة ويظهر عند الطباعة) ===== -->
+<div id="print-area" class="hidden"></div>
+
+<script src="app.js"></script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js'));
+}
+</script>
+</body>
+</html>
