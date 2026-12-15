@@ -1,13 +1,13 @@
 /* عامل الخدمة — يجعل "رانو المتكامل" يعمل بدون إنترنت وثابتاً للتثبيت على الجوال */
-const CACHE = 'ranu-v3';
+const CACHE = 'ranu-v4';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './app.js',
   './manifest.json',
-  './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', e => {
@@ -24,7 +24,6 @@ self.addEventListener('activate', e => {
 
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
-  // صفحات التطبيق: الشبكة أولاً ثم الكاش — يضمن وصول التحديثات
   if (e.request.mode === 'navigate') {
     e.respondWith(
       fetch(e.request).then(res => {
